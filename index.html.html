@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chinna Rama Swamy Alajangi — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal-50: #E1F5EE;
+    --teal-100: #9FE1CB;
+    --teal-200: #5DCAA5;
+    --teal-600: #0F6E56;
+    --teal-800: #085041;
+    --teal-900: #04342C;
+    --gray-50: #F1EFE8;
+    --gray-100: #D3D1C7;
+    --gray-200: #B4B2A9;
+    --gray-600: #5F5E5A;
+    --gray-800: #444441;
+    --gray-900: #2C2C2A;
+    --amber-50: #FAEEDA;
+    --amber-400: #BA7517;
+    --amber-600: #854F0B;
+    --purple-50: #EEEDFE;
+    --purple-600: #534AB7;
+    --purple-800: #3C3489;
+    --bg: #0d0d0d;
+    --surface: #161616;
+    --surface2: #1f1f1f;
+    --border: rgba(255,255,255,0.08);
+    --text: #f0ede8;
+    --muted: #888780;
+    --accent: #1D9E75;
+    --accent-glow: rgba(29,158,117,0.15);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 3rem;
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* SECTIONS */
+  section { padding: 7rem 3rem; max-width: 1000px; margin: 0 auto; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 6rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .hero-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .hero-name {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name span {
+    color: var(--accent);
+  }
+  .hero-tagline {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #04342C;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; }
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    border: 0.5px solid var(--border);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--muted); color: var(--text); }
+
+  /* SECTION HEADERS */
+  .section-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 3rem;
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 4rem;
+  }
+  .stat {
+    background: var(--surface);
+    padding: 1.5rem 2rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 0.03em;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .skill-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .skill-card:hover {
+    border-color: var(--accent);
+    background: var(--accent-glow);
+  }
+  .skill-card-icon {
+    font-size: 20px;
+    margin-bottom: 0.75rem;
+    color: var(--accent);
+  }
+  .skill-card-name {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .skill-card-level {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* EXPERIENCE */
+  .timeline { position: relative; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+  }
+  .timeline-item {
+    padding-left: 2rem;
+    padding-bottom: 3rem;
+    position: relative;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--accent);
+  }
+  .timeline-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+  .timeline-role {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .timeline-company {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  .timeline-desc {
+    font-size: 14px;
+    color: #b0ada8;
+    line-height: 1.7;
+    max-width: 560px;
+  }
+  .timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 0.75rem;
+  }
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: var(--accent-glow);
+    border: 0.5px solid rgba(29,158,117,0.3);
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    transition: border-color 0.2s;
+  }
+  .project-card:hover { border-color: rgba(29,158,117,0.4); }
+  .project-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .project-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .project-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .project-metric {
+    margin-top: 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  /* EDUCATION */
+  .edu-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .edu-degree { font-weight: 600; font-size: 15px; }
+  .edu-school { font-size: 13px; color: var(--muted); margin-top: 3px; }
+  .edu-year {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .contact-item {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s;
+  }
+  .contact-item:hover { border-color: var(--accent); }
+  .contact-icon { font-size: 22px; color: var(--accent); }
+  .contact-label { font-size: 12px; color: var(--muted); }
+  .contact-value { font-size: 14px; font-weight: 500; margin-top: 2px; }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid var(--border);
+    text-align: center;
+    padding: 2rem 3rem;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* CERT BADGE */
+  .cert-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--amber-50);
+    color: var(--amber-600);
+    border: 0.5px solid rgba(186,117,23,0.3);
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.5rem; }
+    nav .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    #hero { padding: 5rem 1.5rem 3rem; }
+    .stats-row { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">CRS.dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div style="padding: 0 3rem;">
+  <section id="hero">
+    <div class="hero-label">Data Analyst · Visakhapatnam, India</div>
+    <h1 class="hero-name">Chinna Rama<br>Swamy <span>Alajangi</span></h1>
+    <p class="hero-tagline">Turning raw data into decisions. I build dashboards, pipelines, and insights that move organisations forward — with Python, SQL, and Power BI.</p>
+    <div class="hero-cta">
+      <a href="mailto:chinnasrdc225@gmail.com" class="btn-primary">Get in touch</a>
+      <a href="#experience" class="btn-outline">View my work ↓</a>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num">5,000+</div>
+        <div class="stat-label">Records processed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4+</div>
+        <div class="stat-label">Dashboards built</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">30%+</div>
+        <div class="stat-label">Reporting accuracy gain</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-eyebrow">What I work with</div>
+  <h2 class="section-title">Skills & tools</h2>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-icon">🐍</div>
+      <div class="skill-card-name">Python</div>
+      <div class="skill-card-level">Data processing & analysis</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🗄️</div>
+      <div class="skill-card-name">SQL</div>
+      <div class="skill-card-level">Querying & transformation</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">📊</div>
+      <div class="skill-card-name">Power BI</div>
+      <div class="skill-card-level">Interactive dashboards</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">📋</div>
+      <div class="skill-card-name">Excel</div>
+      <div class="skill-card-level">Data cleaning & modelling</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🧠</div>
+      <div class="skill-card-name">Deep Learning</div>
+      <div class="skill-card-level">ML & neural networks</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">⚙️</div>
+      <div class="skill-card-name">SAP</div>
+      <div class="skill-card-level">Inventory & production</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🔍</div>
+      <div class="skill-card-name">Data Extraction</div>
+      <div class="skill-card-level">ETL & pipelines</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">💻</div>
+      <div class="skill-card-name">C++</div>
+      <div class="skill-card-level">Systems programming</div>
+    </div>
+  </div>
+
+  <div>
+    <div class="cert-badge">🏅 Deloitte Australia — Technology Job Simulation</div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-eyebrow">Career so far</div>
+  <h2 class="section-title">Experience</h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-date">FEB 2026 — PRESENT</div>
+      <div class="timeline-role">Data Analyst Intern</div>
+      <div class="timeline-company">UptoSkills · Visakhapatnam</div>
+      <div class="timeline-desc">Currently contributing to data analysis projects, applying Python and visualisation tools to deliver insights for real-world business problems.</div>
+      <div class="timeline-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Power BI</span>
+        <span class="tag">SQL</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">FEB 2025 — MAR 2025</div>
+      <div class="timeline-role">Intern</div>
+      <div class="timeline-company">Amazon · Operations</div>
+      <div class="timeline-desc">Worked with SAP for data entry, inventory tracking, and production-related process management. Supervised daily production line activities and coordinated with a team to ensure smooth workflow and operational efficiency.</div>
+      <div class="timeline-tags">
+        <span class="tag">SAP</span>
+        <span class="tag">Inventory Tracking</span>
+        <span class="tag">Operations</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-date">MAY 2024 — JUL 2024</div>
+      <div class="timeline-role">Data Specialist Intern</div>
+      <div class="timeline-company">UptoSkills</div>
+      <div class="timeline-desc">Analysed and processed 5,000+ data records using Python, SQL, and Excel to extract actionable insights. Designed 4+ interactive dashboards using Microsoft Power BI, improving data visualisation and reporting efficiency. Performed data cleaning, transformation, and trend analysis, increasing reporting accuracy by 30%+.</div>
+      <div class="timeline-tags">
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+        <span class="tag">Excel</span>
+        <span class="tag">Power BI</span>
+        <span class="tag">Data Cleaning</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-eyebrow">Selected work</div>
+  <h2 class="section-title">Projects</h2>
+
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-title">Sales Intelligence Dashboard</div>
+      <div class="project-desc">Built interactive Power BI dashboards giving stakeholders real-time visibility into sales trends, regional performance, and pipeline health.</div>
+      <div class="project-metric">↑ Reporting efficiency — 4 dashboards delivered</div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-title">Large-scale Data Pipeline</div>
+      <div class="project-desc">Designed an end-to-end Python + SQL pipeline to clean, transform, and analyse 5,000+ records, enabling accurate trend analysis and faster decision-making.</div>
+      <div class="project-metric">↑ Accuracy by 30%+</div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-title">Inventory Tracking System</div>
+      <div class="project-desc">Leveraged SAP at Amazon to streamline inventory data entry and production-line monitoring, coordinating daily operations across cross-functional teams.</div>
+      <div class="project-metric">Amazon Operations internship</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-eyebrow">Academic background</div>
+  <h2 class="section-title">Education</h2>
+
+  <div class="edu-card">
+    <div>
+      <div class="edu-degree">Master of Computer Applications (MCA)</div>
+      <div class="edu-school">Jawaharlal Nehru Technological University Vizianagaram</div>
+    </div>
+    <div class="edu-year">2023 — 2025</div>
+  </div>
+
+  <div class="edu-card">
+    <div>
+      <div class="edu-degree">Bachelor of Science — Computer Science</div>
+      <div class="edu-school">Mrs. A.V.N. Degree College</div>
+    </div>
+    <div class="edu-year">2020 — 2022</div>
+  </div>
+
+  <div class="edu-card">
+    <div>
+      <div class="edu-degree">High School Diploma — MPC</div>
+      <div class="edu-school">DRVS Groups</div>
+    </div>
+    <div class="edu-year">Completed</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-eyebrow">Get in touch</div>
+  <h2 class="section-title">Let's work together</h2>
+
+  <div class="contact-grid">
+    <a href="mailto:chinnasrdc225@gmail.com" class="contact-item">
+      <div class="contact-icon">✉️</div>
+      <div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">chinnasrdc225@gmail.com</div>
+      </div>
+    </a>
+    <a href="https://www.linkedin.com/in/achinna" target="_blank" rel="noopener" class="contact-item">
+      <div class="contact-icon">🔗</div>
+      <div>
+        <div class="contact-label">LinkedIn</div>
+        <div class="contact-value">linkedin.com/in/achinna</div>
+      </div>
+    </a>
+    <div class="contact-item" style="cursor:default;">
+      <div class="contact-icon">📍</div>
+      <div>
+        <div class="contact-label">Location</div>
+        <div class="contact-value">Visakhapatnam, Andhra Pradesh, India</div>
+      </div>
+    </div>
+    <div class="contact-item" style="cursor:default;">
+      <div class="contact-icon">🎓</div>
+      <div>
+        <div class="contact-label">Status</div>
+        <div class="contact-value">Open to opportunities</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Chinna Rama Swamy Alajangi &nbsp;·&nbsp; Data Analyst</span>
+</footer>
+
+</body>
+</html>
